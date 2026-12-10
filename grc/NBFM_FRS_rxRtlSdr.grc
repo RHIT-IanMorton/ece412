@@ -1,0 +1,732 @@
+options:
+  parameters:
+    author: ''
+    catch_exceptions: 'True'
+    category: '[GRC Hier Blocks]'
+    cmake_opt: ''
+    comment: ''
+    copyright: ''
+    description: Wideband FM receiver for RTL-SDr
+    gen_cmake: 'On'
+    gen_linking: dynamic
+    generate_options: qt_gui
+    hier_block_src_path: '.:'
+    id: NBFM_FRS_rxRtlSdr
+    max_nouts: '0'
+    output_language: python
+    placement: (0,0)
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    run_options: prompt
+    sizing_mode: fixed
+    thread_safe_setters: ''
+    title: NBFM FRS Rx RTL-SDR
+    window_size: (1000,1000)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 8]
+    rotation: 0
+    state: enabled
+
+blocks:
+- name: audioLevel_dB
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: 1,2,1,1
+    label: Audio level (dB)
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '-60'
+    step: '0.1'
+    stop: '12'
+    value: '0'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1224, 8.0]
+    rotation: 0
+    state: enabled
+- name: audioMute
+  id: variable_qtgui_toggle_button_msg
+  parameters:
+    comment: ''
+    gui_hint: 2,2,1,1
+    initPressed: 'False'
+    label: Audio Mute
+    outputmsgname: value
+    pressBackgroundColor: default
+    pressFontColor: default
+    pressed: '1'
+    relBackgroundColor: default
+    relFontColor: default
+    released: '0'
+    type: int
+    value: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1376, 8.0]
+    rotation: 0
+    state: disabled
+- name: audioSampRate_Sps
+  id: variable
+  parameters:
+    comment: MODIFIED from 48k to 8k
+    value: 8e3
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [352, 16.0]
+    rotation: 0
+    state: enabled
+- name: decDemodToAudio
+  id: variable
+  parameters:
+    comment: ''
+    value: '3'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [200, 96.0]
+    rotation: 0
+    state: enabled
+- name: decSdrToDemod
+  id: variable
+  parameters:
+    comment: ''
+    value: '10'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [352, 112.0]
+    rotation: 0
+    state: enabled
+- name: filterFreqTune_MHz
+  id: variable
+  parameters:
+    comment: ADDED
+    value: frs.channelToFrequency_Hz(frsChannel)*1E-6
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1016, 200.0]
+    rotation: 0
+    state: enabled
+- name: filterTaps
+  id: variable_low_pass_filter_taps
+  parameters:
+    beta: '6.76'
+    comment: ''
+    cutoff_freq: fmChannelWidth_Hz / 2
+    gain: '1.0'
+    samp_rate: sdrSampRate_Sps
+    value: ''
+    width: fmChannelWidth_Hz / 8
+    win: window.WIN_HAMMING
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [528, 120.0]
+    rotation: 0
+    state: enabled
+- name: fmChannelWidth_Hz
+  id: variable
+  parameters:
+    comment: 'MODIFIED from 120kHz
+
+      to 12.5kHz'
+    value: 12.5e3
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [536, 16.0]
+    rotation: 0
+    state: enabled
+- name: frsChannel
+  id: variable_qtgui_range
+  parameters:
+    comment: "MODIFIED from \nfilterFreqTune_MHz to\nfrsChannel"
+    gui_hint: 1,1,1,1
+    label: FRS channel
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: int
+    start: '1'
+    step: '1'
+    stop: '22'
+    value: '1'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1040, 8.0]
+    rotation: 0
+    state: enabled
+- name: sdrEnableBiasTeePower
+  id: variable_qtgui_toggle_switch
+  parameters:
+    cellalignment: '2'
+    comment: ''
+    gui_hint: 1,0,1,1
+    initPressed: 'False'
+    label: LNA bias tee power
+    outputmsgname: value
+    position: '4'
+    pressed: 'True'
+    released: 'False'
+    switchOffBackground: gray
+    switchOnBackground: red
+    type: bool
+    value: 'False'
+    verticalalignment: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1552, 8.0]
+    rotation: 0
+    state: enabled
+- name: sdrFreqCenter_MHz
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: 1,0,1,1
+    label: SDR Center Frequency in MHz
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '88'
+    step: '0.1'
+    stop: '108'
+    value: '98'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [704, 8.0]
+    rotation: 0
+    state: disabled
+- name: sdrFreqCenter_MHz
+  id: variable
+  parameters:
+    comment: ADDED
+    value: frs.channelToBaseFreq(frsChannel,462.63125,467.6250)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [704, 160.0]
+    rotation: 0
+    state: enabled
+- name: sdrGainRf_dB
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: 2,0,1,1
+    label: SDR RD gain (dB)
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '0'
+    step: '0.1'
+    stop: '49.6'
+    value: '20'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [880, 8.0]
+    rotation: 0
+    state: enabled
+- name: sdrLoCal_ppm
+  id: variable_qtgui_range
+  parameters:
+    comment: ADDED
+    gui_hint: 2,1,1,1
+    label: LO calibration (ppm)
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '-20'
+    step: '0.1'
+    stop: '20'
+    value: '0'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1376, 160.0]
+    rotation: 0
+    state: enabled
+- name: sdrSampRate_Sps
+  id: variable
+  parameters:
+    comment: ''
+    value: audioSampRate_Sps * decDemodToAudio * decSdrToDemod
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [200, 12]
+    rotation: 0
+    state: enabled
+- name: squelchThreshold_dB
+  id: variable_qtgui_range
+  parameters:
+    comment: ADDED
+    gui_hint: 2,2,1,1
+    label: Squelch Threshold (dB)
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '-100'
+    step: '1'
+    stop: '0'
+    value: '-50'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1184, 160.0]
+    rotation: 0
+    state: enabled
+- name: analog_nbfm_rx_0
+  id: analog_nbfm_rx
+  parameters:
+    affinity: ''
+    alias: ''
+    audio_rate: int(audioSampRate_Sps)
+    comment: ADDED replaces WBFM receiver
+    max_dev: 2.5e3
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    quad_rate: int(sdrSampRate_Sps / decSdrToDemod)
+    tau: 75e-6
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [880, 536.0]
+    rotation: 0
+    state: enabled
+- name: analog_simple_squelch_cc_0
+  id: analog_simple_squelch_cc
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha: 1e-3
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    threshold: squelchThreshold_dB
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [704, 552.0]
+    rotation: 0
+    state: enabled
+- name: analog_wfm_rcv_0
+  id: analog_wfm_rcv
+  parameters:
+    affinity: ''
+    alias: ''
+    audio_decimation: decDemodToAudio
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    quad_rate: sdrSampRate_Sps / decSdrToDemod
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [736, 848.0]
+    rotation: 0
+    state: disabled
+- name: audio_sink_0
+  id: audio_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    device_name: pulse
+    num_inputs: '1'
+    ok_to_block: 'True'
+    samp_rate: int(audioSampRate_Sps)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1504, 568.0]
+    rotation: 0
+    state: enabled
+- name: blocks_multiply_const_vxx_0
+  id: blocks_multiply_const_vxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    const: 2**(audioLevel_dB / 6)
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1272, 576.0]
+    rotation: 0
+    state: enabled
+- name: blocks_mute_xx_0
+  id: blocks_mute_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: MODIFIED mute to false
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    mute: 'False'
+    type: float
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1120, 568.0]
+    rotation: 0
+    state: enabled
+- name: blocks_nlog10_ff_0
+  id: blocks_nlog10_ff
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    k: '0'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    n: '20'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [824, 424.0]
+    rotation: 0
+    state: enabled
+- name: blocks_rms_xx_0
+  id: blocks_rms_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha: '0.0001'
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    type: complex
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [688, 424.0]
+    rotation: 0
+    state: enabled
+- name: blocks_wavfile_sink_0
+  id: blocks_wavfile_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    append: 'False'
+    bits_per_sample1: FORMAT_PCM_16
+    bits_per_sample2: FORMAT_PCM_16
+    bits_per_sample3: FORMAT_VORBIS
+    bits_per_sample4: FORMAT_PCM_16
+    comment: ''
+    file: WBFM_stero_recorded.wav
+    format: FORMAT_WAV
+    nchan: '1'
+    samp_rate: int(audioSampRate_Sps)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1480, 416.0]
+    rotation: 0
+    state: enabled
+- name: freq_xlating_fir_filter_xxx_0
+  id: freq_xlating_fir_filter_xxx
+  parameters:
+    affinity: ''
+    alias: ''
+    center_freq: (filterFreqTune_MHz - sdrFreqCenter_MHz) * 1e6
+    comment: ''
+    decim: decSdrToDemod
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samp_rate: sdrSampRate_Sps
+    taps: filterTaps
+    type: ccc
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [424, 536.0]
+    rotation: 0
+    state: enabled
+- name: frs
+  id: epy_module
+  parameters:
+    alias: ''
+    comment: ADDED
+    source_code: "# FRS (Family Radio Service) functions\n\ndef channelToFrequencyOffset_Hz(channel,\
+      \ base_Hz):\n\n    # Input parameters:\n\n    # - \"channel\" = FRS channel\
+      \ number (1-22)\n    # - \"base_Hz\" = base frequency in Hz\n    # Return value:\n\
+      \    # - frequency offset (in Hz) of the channel from the \n    #   base frequency\n\
+      \    if 1 <= channel <= 7:     # Group A \n        return (462.5625E6 + 0.025E6*(channel-1)\
+      \ - base_Hz)\n    elif 15 <= channel <= 22: # Group B\n        return (462.5500E6\
+      \ + 0.025E6*(channel-15) - base_Hz)\n    elif 8 <= channel <= 14:  # Group C\n\
+      \        return (467.5625E6 + 0.025E6*(channel-8) - base_Hz)\n    else:\n  \
+      \      print('invalid FRS channel \"{}\"'.format(channel))\n        return 0\n\
+      \ndef channelToFrequency_Hz(channel):\n    # Input parameter:\n    # - \"channel\"\
+      \ = FRS channel number (1-22)\n    # Return value:\n    # - FRS channel frequency\
+      \ (in Hz)\n\n    if 1 <= channel <= 7:     # Group A\n        return (462.5625E6\
+      \ + 0.025E6*(channel-1))\n    elif 15 <= channel <= 22: # Group B\n        return\
+      \ (462.5500E6 + 0.025E6*(channel-15))\n    elif 8 <= channel <= 14:  # Group\
+      \ C\n        return (467.5625E6 + 0.025E6*(channel-8))\n    else:\n        print('invalid\
+      \ FRS channel \"{}\"'.format(channel))\n        return 0\n\ndef channelToBaseFreq(channel,\
+      \ baseFreqGroupAB, baseFreqGroupC):\n    # Input parameters:\n    # - \"channel\"\
+      \ = FRS channel number (1-22)\n    # - \"baseFreqGroupAB\" = base frequency\
+      \ used for Groups A and B\n    # - \"baseFreqGroupC\" = base frequency used\
+      \ for Group C\n    # Return value:\n    # - \"baseFreqGroupAB\" if channel belongs\
+      \ to Group A or B,\n    #   \"baseFreqGroupC\" if channel belongs to Group C,\
+      \ otherwise\n    #   return 0 and print an error message\n    if 1 <= channel\
+      \ <= 7 or  15 <= channel <= 22: # Group A or Group B\n        return baseFreqGroupAB\n\
+      \    elif 8 <= channel <= 14: # Group C\n        return baseFreqGroupC\n   \
+      \ else:\n        print('invalid FRS channel \"{}\"'.format(channel))\n     \
+      \   return 0\n"
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [880, 160.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_sink_x_0
+  id: qtgui_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    bw: sdrSampRate_Sps
+    comment: 'MODIFIED show RF Freq
+
+      to NO'
+    fc: sdrFreqCenter_MHz * 1e6
+    fftsize: '1024'
+    gui_hint: 0,0,1,1
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    name: '"SDR output"'
+    plotconst: 'True'
+    plotfreq: 'True'
+    plottime: 'True'
+    plotwaterfall: 'True'
+    rate: '10'
+    showports: 'False'
+    showrf: 'False'
+    type: complex
+    wintype: window.WIN_BLACKMAN_hARRIS
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [416, 672.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_sink_x_1
+  id: qtgui_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    bw: sdrSampRate_Sps / decSdrToDemod
+    comment: 'MODIFIED show RF Freq
+
+      to NO'
+    fc: '0'
+    fftsize: '1024'
+    gui_hint: 0,1,1,1
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    name: '"Filter Output"'
+    plotconst: 'True'
+    plotfreq: 'True'
+    plottime: 'True'
+    plotwaterfall: 'True'
+    rate: '10'
+    showports: 'False'
+    showrf: 'False'
+    type: complex
+    wintype: window.WIN_BLACKMAN_hARRIS
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [688, 680.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_sink_x_2
+  id: qtgui_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    bw: audioSampRate_Sps
+    comment: ''
+    fc: '0'
+    fftsize: '1024'
+    gui_hint: 0,2,1,1
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    name: '"Audio Output"'
+    plotconst: 'True'
+    plotfreq: 'True'
+    plottime: 'True'
+    plotwaterfall: 'True'
+    rate: '10'
+    showports: 'False'
+    showrf: 'False'
+    type: float
+    wintype: window.WIN_BLACKMAN_hARRIS
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1480, 672.0]
+    rotation: 0
+    state: enabled
+- name: soapy_rtlsdr_source_0
+  id: soapy_rtlsdr_source
+  parameters:
+    affinity: ''
+    agc: 'False'
+    alias: ''
+    bias: sdrEnableBiasTeePower
+    bufflen: '16384'
+    center_freq: ' (sdrFreqCenter_MHz * 1e6) * (1 - sdrLoCal_ppm/1e6)'
+    comment: "MODIFIED center frequency with bias tee\n\nSample rate:\u200B\n   225_001\
+      \ to 300_000 Hz or\u200B\n   900_001 to 3_200_000 Hz\u200B\n   (2_400_000 Hz\
+      \ practical limit)\u200B\nCenter frequency:\u200B\n   500_000 to 1_766_000_000\
+      \ Hz\u200B\nRF gain:\u200B\n   0.0 to 49.6 dB\u200B"
+    dev_args: ''
+    freq_correction: '0'
+    gain: sdrGainRf_dB
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samp_rate: sdrSampRate_Sps
+    type: fc32
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [144, 536.0]
+    rotation: 0
+    state: enabled
+- name: ssi_dBFS
+  id: qtgui_number_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    autoscale: 'False'
+    avg: '0'
+    color1: ("black", "black")
+    color10: ("black", "black")
+    color2: ("black", "black")
+    color3: ("black", "black")
+    color4: ("black", "black")
+    color5: ("black", "black")
+    color6: ("black", "black")
+    color7: ("black", "black")
+    color8: ("black", "black")
+    color9: ("black", "black")
+    comment: ''
+    factor1: '1'
+    factor10: '1'
+    factor2: '1'
+    factor3: '1'
+    factor4: '1'
+    factor5: '1'
+    factor6: '1'
+    factor7: '1'
+    factor8: '1'
+    factor9: '1'
+    graph_type: qtgui.NUM_GRAPH_HORIZ
+    gui_hint: ''
+    label1: ''
+    label10: ''
+    label2: ''
+    label3: ''
+    label4: ''
+    label5: ''
+    label6: ''
+    label7: ''
+    label8: ''
+    label9: ''
+    max: '0'
+    min: '-60'
+    name: '"SSI (dBFS)"'
+    nconnections: '1'
+    type: float
+    unit1: ''
+    unit10: ''
+    unit2: ''
+    unit3: ''
+    unit4: ''
+    unit5: ''
+    unit6: ''
+    unit7: ''
+    unit8: ''
+    unit9: ''
+    update_time: '0.10'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [976, 392.0]
+    rotation: 0
+    state: enabled
+
+connections:
+- [analog_nbfm_rx_0, '0', blocks_mute_xx_0, '0']
+- [analog_simple_squelch_cc_0, '0', analog_nbfm_rx_0, '0']
+- [blocks_multiply_const_vxx_0, '0', audio_sink_0, '0']
+- [blocks_multiply_const_vxx_0, '0', blocks_wavfile_sink_0, '0']
+- [blocks_multiply_const_vxx_0, '0', qtgui_sink_x_2, '0']
+- [blocks_mute_xx_0, '0', blocks_multiply_const_vxx_0, '0']
+- [blocks_nlog10_ff_0, '0', ssi_dBFS, '0']
+- [blocks_rms_xx_0, '0', blocks_nlog10_ff_0, '0']
+- [freq_xlating_fir_filter_xxx_0, '0', analog_simple_squelch_cc_0, '0']
+- [freq_xlating_fir_filter_xxx_0, '0', blocks_rms_xx_0, '0']
+- [freq_xlating_fir_filter_xxx_0, '0', qtgui_sink_x_1, '0']
+- [soapy_rtlsdr_source_0, '0', freq_xlating_fir_filter_xxx_0, '0']
+- [soapy_rtlsdr_source_0, '0', qtgui_sink_x_0, '0']
+
+metadata:
+  file_format: 1
+  grc_version: 3.10.12.0
